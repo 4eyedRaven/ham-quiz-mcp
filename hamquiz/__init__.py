@@ -1,0 +1,1 @@
+"""ham-quiz-mcp."""

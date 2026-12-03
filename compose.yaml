@@ -1,0 +1,30 @@
+# ham-quiz-mcp: docker compose up -d --build
+# Published on the host's loopback only; a Cloudflare Tunnel route to http://localhost:8830 makes it public.
+name: ham-quiz-mcp
+services:
+  ham-quiz-mcp:
+    build:
+      context: .
+      target: runtime
+    image: ham-quiz-mcp:local
+    container_name: ham-quiz-mcp
+    restart: unless-stopped
+    init: true
+    env_file: .env
+    ports:
+      - "127.0.0.1:8830:8830"
+    volumes:
+      - hamquiz-data:/data
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: ["/tmp:size=8m"]
+    mem_limit: 256m
+    pids_limit: 64
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "5"
+volumes:
+  hamquiz-data:

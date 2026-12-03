@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+# Question pools are kept byte-for-byte as published upstream.
+pools/** -text
